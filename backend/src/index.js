@@ -9,6 +9,7 @@ const app = express();
 const PORT = process.env.PORT || 3001;
 
 await connectDb();
+app.use(express.json());
 app.use("/auth", authRouter);
 app.get("/", (req, res) => {
     return response(res, 200, "Root", null);

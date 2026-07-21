@@ -1,6 +1,7 @@
-import User from "../models/user_model";
-import dailyCalculator from "../utils/dailyCalculator";
-import response from "../utils/responseHandler";
+import User from "../models/user_model.js";
+import dailyCalculator from "../utils/dailyCalculator.js";
+import response from "../utils/responseHandler.js";
+import jwtGenerate from "../utils/jwt.js";
 import bcrypt from "bcrypt";
 const login = async (req, res) => {
     try {
@@ -22,7 +23,7 @@ const login = async (req, res) => {
         //token made  set it in 
         return response(res, 200, "Login Successfull", token)
     } catch (error) {
-        return response(res, 500, "Internal Server Error at authController", null);
+        return response(res, 500, "Internal Server Error at authController", error.message || error);
     }
 
 }
@@ -30,13 +31,51 @@ const login = async (req, res) => {
 const signup = async (req, res) => {
     try {
         const { name, age, email, phone, password, gender, weight, height, target, activity_level, calc_mode } = req.body;
-        // there are 3 bmi modes
-        if (calc_mode != "mifflin" || calc_mode != "harris" || calc_mode != "who" || gender != "male" || gender != "female" || activity_level != "sedentary" || activity_level != "light" || activity_level != "moderate" || activity_level != "active" || activity_level != "heavy")
-            return response(res, 400, "Wrong Request enter proper enums", none)
-        const dailyData = dailyCalculator(age, gender, height, weight, activity_level, target);
-        //daily data calculated
+        // check enums
+        const validCalcModes = ["mifflin", "harris", "who"];
+        const validGenders = ["male", "female"];
+        const validActivityLevels = ["sedentary", "light", "moderate", "active", "heavy"];
+
+        if (!validCalcModes.includes(calc_mode) || !validGenders.includes(gender) || !validActivityLevels.includes(activity_level)) {
+            return response(res, 400, "Wrong Request enter proper enums", null);
+        }
+        const dailyData = dailyCalculator(age, gender, height, weight, activity_level, target, calc_mode);
+        //daily data calculate
+        //hash the password
+        const hashedPassword = await bcrypt.hash(password, 10);
+        const user = await User.create({
+            name,
+            age,
+            email,
+            phone,
+            password: hashedPassword,
+            gender,
+            weight,
+            height,
+            target,
+            activity_level,
+            daily_calories: dailyData.daily_calories,
+            daily_carbs: dailyData.daily_carbs,
+            daily_fat: dailyData.daily_fat,
+            daily_proteins: dailyData.daily_proteins,
+            bmr: dailyData.bmr,
+            tdee: dailyData.tdee,
+            bmi: dailyData.bmi
+        })
+        return response(res, 201, "user created sucess", {
+            name,
+            age,
+            email,
+            id: user._id
+        })
+
 
     } catch (error) {
-        return response(res, 500, "Internal Server Error at authController", null);
+        return response(res, 500, "Internal Server Error at authController", error.message || error);
     }
+}
+
+export {
+    signup,
+    login
 }

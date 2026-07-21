@@ -54,6 +54,14 @@ const user_schema = new mongoose.Schema({
         type: Number,
         required: true
     },
+    bmr: {
+        type: Number,
+        required: true
+    },
+    tdee: {
+        type: Number,
+        required: true
+    },
     daily_carbs: {
         type: Number,
         required: true
