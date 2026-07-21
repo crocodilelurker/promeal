@@ -23,6 +23,11 @@ const user_schema = new mongoose.Schema({
         required: true,
         trim: true
     },
+    age: {
+        type: Number,
+        required: true,
+        default: 18
+    },
     gender: {
         type: String,
         enum: ["male", "female"],
@@ -32,15 +37,36 @@ const user_schema = new mongoose.Schema({
         type: Number,
         required: true
     },
+    height: {
+        type: Number,
+        require: true,
+        default: 175
+    },
     target: {
         type: String,
         enum: ["lose", "maintain", "gain"]
     },
     activity_level: {
         type: String,
-        enum: ["sedentary", "light", "heavy"]
+        enum: ["sedentary", "light", "moderate", "active", "heavy"]
     },
     bmi: {
+        type: Number,
+        required: true
+    },
+    daily_carbs: {
+        type: Number,
+        required: true
+    },
+    daily_proteins: {
+        type: Number,
+        required: true
+    },
+    daily_fat: {
+        type: Number,
+        required: true
+    },
+    daily_calories: {
         type: Number,
         required: true
     }
