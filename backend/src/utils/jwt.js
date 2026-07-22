@@ -1,6 +1,6 @@
 import jwt from "jsonwebtoken";
 
-const jwtGenerate = (data) => {
+export const jwtGenerate = (data) => {
     const token = jwt.sign(
         data,
         process.env.JWT_SECRET,
@@ -11,5 +11,6 @@ const jwtGenerate = (data) => {
     );
     return token;
 };
-
-export default jwtGenerate;
+export const verifyToken = (token) => {
+    return jwt.verify(token, process.env.JWT_SECRET);
+}

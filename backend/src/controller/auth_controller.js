@@ -1,7 +1,7 @@
 import User from "../models/user_model.js";
 import dailyCalculator from "../utils/dailyCalculator.js";
 import response from "../utils/responseHandler.js";
-import jwtGenerate from "../utils/jwt.js";
+import { jwtGenerate } from "../utils/jwt.js";
 import bcrypt from "bcrypt";
 const login = async (req, res) => {
     try {

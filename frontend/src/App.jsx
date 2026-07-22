@@ -9,23 +9,16 @@ export default function App() {
   };
 
   return (
-    <div className="login-container">
+    <div className="login-wrapper">
       <div className="login-card">
-        <div className="brand-header">
-          <div className="brand-badge">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M15 3h6v6" />
-              <path d="M10 14 21 3" />
-              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-            </svg>
-          </div>
-          <h1 className="brand-title">Welcome back</h1>
-          <p className="brand-subtitle">Enter your credentials to sign in</p>
+        <div className="login-header">
+          <h1 className="login-title">Sign in</h1>
+          <p className="login-subtitle">Enter your email and password to continue</p>
         </div>
 
         <form onSubmit={handleSubmit} className="login-form">
-          <div className="form-group">
-            <label htmlFor="email" className="form-label">Email</label>
+          <div className="form-field">
+            <label htmlFor="email" className="form-label">Email address</label>
             <input
               id="email"
               type="email"
@@ -37,7 +30,7 @@ export default function App() {
             />
           </div>
 
-          <div className="form-group">
+          <div className="form-field">
             <label htmlFor="password" className="form-label">Password</label>
             <input
               id="password"
@@ -50,8 +43,8 @@ export default function App() {
             />
           </div>
 
-          <button type="submit" className="submit-btn">
-            Sign In
+          <button type="submit" className="submit-button">
+            Sign in
           </button>
         </form>
       </div>
