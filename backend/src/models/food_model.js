@@ -37,15 +37,17 @@ const food_schema = new mongoose.Schema({
             today.setHours(0, 0, 0, 0);
             return today;
         },
+        required: true
     },
     userEaten: {
         type: mongoose.Schema.Types.ObjectId,
-        ref: "User"
+        ref: "User",
+        required: true
     }
 }, {
     timestamps: true
 });
 //this is for storing individual foods 
 
-const Food = mongoose.Model("Food", food_schema);
+const Food = mongoose.model("Food", food_schema);
 export default Food;
