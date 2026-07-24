@@ -39,7 +39,7 @@ const user_schema = new mongoose.Schema({
     },
     height: {
         type: Number,
-        require: true,
+        required: true,
         default: 175
     },
     target: {
@@ -77,7 +77,39 @@ const user_schema = new mongoose.Schema({
     daily_calories: {
         type: Number,
         required: true
-    }
+    },
+    diet_type: {
+        type: String,
+        enum: ["veg", "non-veg"],
+        required: true,
+        default: "veg"
+    },
+    today_calories: {
+        type: Number,
+        default: 0
+    },
+    today_carbs: {
+        type: Number,
+        default: 0
+    },
+    today_fat: {
+        type: Number,
+        default: 0
+    },
+    today_proteins: {
+        type: Number,
+        default: 0
+    },
+    today_logged: {
+        type: Number,
+        default: 0
+    },
+    logged_food_id: [
+        {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "Food"
+        }
+    ]
 }, {
     timestamps: true
 })

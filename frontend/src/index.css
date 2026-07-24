@@ -1,32 +1,8 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
 :root {
-  --bg-color: #09090b;
-  --card-bg: #121215;
-  --border-color: #27272a;
-  --border-focus: #ffffff;
-  --text-primary: #ffffff;
-  --text-secondary: #a1a1aa;
-  --text-placeholder: #52525b;
-  --input-bg: #18181b;
+  --bg-color: #ffffff;
+  --text-primary: #000000;
   --font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: var(--font-family);
-  background-color: var(--bg-color);
-  color: var(--text-primary);
-  min-height: 100vh;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-#root {
-  width: 100%;
-  min-height: 100vh;
-  padding: 3rem 3rem;
 }

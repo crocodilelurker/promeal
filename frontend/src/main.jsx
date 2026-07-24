@@ -10,6 +10,8 @@ import Home from "./pages/Home.jsx";
 import User from './pages/User.jsx';
 
 import './index.css'
+import { Login } from './pages/Login.jsx';
+import { Signup } from './pages/Signup.jsx';
 const router = createBrowserRouter([
   {
     path: "/",
@@ -26,6 +28,14 @@ const router = createBrowserRouter([
       {
         path: "user/:id",
         element: <User />
+      },
+      {
+        path: "login",
+        element: <Login />
+      },
+      {
+        path: "signup",
+        element: <Signup />
       }
     ]
   }
